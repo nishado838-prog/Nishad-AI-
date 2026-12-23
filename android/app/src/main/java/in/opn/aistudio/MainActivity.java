@@ -88,7 +88,7 @@ public class MainActivity extends Activity {
     void showPlanner(){
         base();section("साप्ताहिक भक्ति वीडियो योजना");
         String[] days={"सोमवार — हनुमान जी का 1 मिनट संदेश","मंगलवार — सुंदरकांड की चौपाई","बुधवार — रामायण का प्रसंग","गुरुवार — श्रीराम भजन","शुक्रवार — हनुमान चालीसा की पंक्ति","शनिवार — बजरंगबली की महिमा","रविवार — सप्ताह का लंबा भक्ति वीडियो"};
-        for(String day:days){TextView t=addText("• "+day,16,navy);t.setPadding(4,10,4,10);}
+        for(String day:days){TextView t=addText("• "+day,16,navy);t.setPadding(4,10,4,10);root.addView(t);}
         Button back=new Button(this);back.setText("मुख्य पेज पर लौटें");root.addView(back);back.setOnClickListener(v->showHome());
     }
     void open(String url){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(Exception e){Toast.makeText(this,"लिंक नहीं खुल सका",Toast.LENGTH_SHORT).show();}}
