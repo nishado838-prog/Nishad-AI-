@@ -6,6 +6,8 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.content.Intent;
+import android.speech.RecognizerIntent;
+import java.util.Locale;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -18,6 +20,7 @@ public class MainActivity extends Activity {
     LinearLayout root;
     EditText topic;
     TextView output;
+    static final int VOICE_REQUEST=701;
 
     public void onCreate(Bundle b) {
         super.onCreate(b);
@@ -35,6 +38,8 @@ public class MainActivity extends Activity {
         base();
         section("OPN AI दुनिया — आपका क्रिएटर स्टूडियो");
         addText("OPN Bhakti Music के लिए स्क्रिप्ट, भजन, पोस्टर और वीडियो की तैयारी एक जगह करें।",15,Color.DKGRAY);
+        section("आपका AI एजेंट");
+        addTool("🎤 बोलकर काम करवाएँ","हिंदी में बोलें; आपकी बात ChatGPT को भेजने के लिए खुलेगी।",()->startVoiceAgent());
         section("बनाएँ");
         addTool("✍️ हिंदी स्क्रिप्ट मेकर","रामायण, हनुमान जी और भक्ति विषयों पर स्क्रिप्ट का ड्राफ्ट",()->showBuilder("script"));
         addTool("🎵 भजन / रैप गीत आइडिया","भजन के बोल और म्यूजिक जनरेशन के लिए प्रॉम्प्ट तैयार करें",()->showBuilder("music"));
@@ -46,8 +51,13 @@ public class MainActivity extends Activity {
         addTool("📅 साप्ताहिक प्लानर","7 दिन की भक्ति वीडियो योजना देखें",()->showPlanner());
         section("कैसे काम करता है?");
         addText("स्क्रिप्ट, गीत और पोस्टर वाले टूल आपके लिए कॉपी करने योग्य ड्राफ्ट/प्रॉम्प्ट बनाते हैं। आवाज़ और वीडियो एडिटिंग बाहरी सेवाओं में खुलती है। इस संस्करण में ऐप के अंदर ऑटोमैटिक AI जनरेशन या YouTube पर ऑटो-अपलोड चालू नहीं है। कुछ सेवाओं के लिए इंटरनेट, लॉगिन या भुगतान की जरूरत हो सकती है।",13,Color.DKGRAY);
-        TextView ver=addText("OPN AI दुनिया • संस्करण 3.0",12,Color.GRAY); ver.setGravity(Gravity.CENTER); ver.setPadding(0,24,0,0);
+        TextView ver=addText("OPN AI दुनिया • संस्करण 4.0",12,Color.GRAY); ver.setGravity(Gravity.CENTER); ver.setPadding(0,24,0,0);
     }
+    void startVoiceAgent(){
+        try { Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH); i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM); i.putExtra(RecognizerIntent.EXTRA_LANGUAGE,"hi-IN"); i.putExtra(RecognizerIntent.EXTRA_PROMPT,"OPN AI एजेंट को अपना काम बताइए"); startActivityForResult(i,VOICE_REQUEST); }
+        catch(Exception e){ Toast.makeText(this,"इस मोबाइल में हिंदी वॉइस इनपुट उपलब्ध नहीं है।",Toast.LENGTH_LONG).show(); }
+    }
+    @Override protected void onActivityResult(int requestCode,int resultCode,Intent data){ super.onActivityResult(requestCode,resultCode,data); if(requestCode==VOICE_REQUEST && resultCode==RESULT_OK && data!=null){ java.util.ArrayList<String> r=data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS); if(r!=null && !r.isEmpty()){ String command=r.get(0); Intent send=new Intent(Intent.ACTION_SEND); send.setType("text/plain"); send.putExtra(Intent.EXTRA_TEXT,"आप OPN AI Agent हैं। इस काम को हिंदी में पूरा करने में मेरी मदद करें: "+command); send.setPackage("com.openai.chatgpt"); try{startActivity(send);}catch(Exception e){send.setPackage(null);startActivity(Intent.createChooser(send,"AI एजेंट चुनें"));} } } }
     void header() {
         LinearLayout h=new LinearLayout(this); h.setOrientation(LinearLayout.VERTICAL); h.setPadding(20,22,20,22); h.setBackground(round(navy,18));
         TextView brand=addText("OPN",16,gold); brand.setTypeface(null,Typeface.BOLD);
