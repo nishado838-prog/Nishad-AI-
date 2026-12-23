@@ -33,7 +33,7 @@ public class MainActivity extends Activity {
     }
     void showHome() {
         base();
-        section("आपका भक्ति क्रिएटर स्टूडियो");
+        section("OPN AI दुनिया — आपका क्रिएटर स्टूडियो");
         addText("OPN Bhakti Music के लिए स्क्रिप्ट, भजन, पोस्टर और वीडियो की तैयारी एक जगह करें।",15,Color.DKGRAY);
         section("बनाएँ");
         addTool("✍️ हिंदी स्क्रिप्ट मेकर","रामायण, हनुमान जी और भक्ति विषयों पर स्क्रिप्ट का ड्राफ्ट",()->showBuilder("script"));
@@ -46,12 +46,12 @@ public class MainActivity extends Activity {
         addTool("📅 साप्ताहिक प्लानर","7 दिन की भक्ति वीडियो योजना देखें",()->showPlanner());
         section("कैसे काम करता है?");
         addText("स्क्रिप्ट, गीत और पोस्टर वाले टूल आपके लिए कॉपी करने योग्य ड्राफ्ट/प्रॉम्प्ट बनाते हैं। आवाज़ और वीडियो एडिटिंग बाहरी सेवाओं में खुलती है। इस संस्करण में ऐप के अंदर ऑटोमैटिक AI जनरेशन या YouTube पर ऑटो-अपलोड चालू नहीं है। कुछ सेवाओं के लिए इंटरनेट, लॉगिन या भुगतान की जरूरत हो सकती है।",13,Color.DKGRAY);
-        TextView ver=addText("OPN ALL-IN-ONE AI STUDIO • संस्करण 2.0",12,Color.GRAY); ver.setGravity(Gravity.CENTER); ver.setPadding(0,24,0,0);
+        TextView ver=addText("OPN AI दुनिया • संस्करण 3.0",12,Color.GRAY); ver.setGravity(Gravity.CENTER); ver.setPadding(0,24,0,0);
     }
     void header() {
         LinearLayout h=new LinearLayout(this); h.setOrientation(LinearLayout.VERTICAL); h.setPadding(20,22,20,22); h.setBackground(round(navy,18));
         TextView brand=addText("OPN",16,gold); brand.setTypeface(null,Typeface.BOLD);
-        TextView title=addText("ALL-IN-ONE AI STUDIO",24,Color.WHITE); title.setTypeface(null,Typeface.BOLD);
+        TextView title=addText("AI दुनिया",24,Color.WHITE); title.setTypeface(null,Typeface.BOLD);
         h.addView(brand); h.addView(title); h.addView(addText("आपका अपना डिजिटल क्रिएटर साथी",14,Color.WHITE)); root.addView(h);
     }
     void section(String s){TextView t=addText(s,19,navy);t.setTypeface(null,Typeface.BOLD);t.setPadding(2,22,2,10);}
