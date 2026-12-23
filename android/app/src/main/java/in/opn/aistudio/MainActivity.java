@@ -5,6 +5,9 @@ import android.os.Bundle;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.util.Base64;
 import android.content.Intent;
 import android.speech.RecognizerIntent;
 import java.util.Locale;
@@ -59,7 +62,8 @@ public class MainActivity extends Activity {
     }
     @Override protected void onActivityResult(int requestCode,int resultCode,Intent data){ super.onActivityResult(requestCode,resultCode,data); if(requestCode==VOICE_REQUEST && resultCode==RESULT_OK && data!=null){ java.util.ArrayList<String> r=data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS); if(r!=null && !r.isEmpty()){ String command=r.get(0); Intent send=new Intent(Intent.ACTION_SEND); send.setType("text/plain"); send.putExtra(Intent.EXTRA_TEXT,"आप OPN AI Agent हैं। इस काम को हिंदी में पूरा करने में मेरी मदद करें: "+command); send.setPackage("com.openai.chatgpt"); try{startActivity(send);}catch(Exception e){send.setPackage(null);startActivity(Intent.createChooser(send,"AI एजेंट चुनें"));} } } }
     void header() {
-        LinearLayout h=new LinearLayout(this); h.setOrientation(LinearLayout.VERTICAL); h.setPadding(20,22,20,22); h.setBackground(round(navy,18));
+        LinearLayout h=new LinearLayout(this); h.setOrientation(LinearLayout.VERTICAL); h.setPadding(12,12,12,18); h.setBackground(round(navy,18));
+        try { java.io.InputStream in=getAssets().open("brand_header.b64"); java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream(); byte[] buf=new byte[4096]; int n; while((n=in.read(buf))>0) out.write(buf,0,n); in.close(); byte[] raw=Base64.decode(out.toString("UTF-8"),Base64.DEFAULT); Bitmap photo=BitmapFactory.decodeByteArray(raw,0,raw.length); if(photo!=null){ ImageView hero=new ImageView(this); hero.setImageBitmap(photo); hero.setScaleType(ImageView.ScaleType.CENTER_CROP); LinearLayout.LayoutParams hp=new LinearLayout.LayoutParams(-1,520); hp.bottomMargin=12; h.addView(hero,hp); } } catch(Exception ignored) {}
         TextView brand=addText("OPN",16,gold); brand.setTypeface(null,Typeface.BOLD);
         TextView title=addText("AI दुनिया",24,Color.WHITE); title.setTypeface(null,Typeface.BOLD);
         h.addView(brand); h.addView(title); h.addView(addText("आपका अपना डिजिटल क्रिएटर साथी",14,Color.WHITE)); root.addView(h);
